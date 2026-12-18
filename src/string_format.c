@@ -1,7 +1,7 @@
 
 //---- HEADERS ---------------------------------------------------------------------------------------------------------------------------------------------------
 
-#include "string_format.h"
+#include "utils/string_format.h"
 
 //---- CONSTANTS -------------------------------------------------------------------------------------------------------------------------------------------------
 
@@ -26,13 +26,13 @@ typedef enum {
 
 typedef enum {
 
-    FORMAT_INT_FLAG_SIGNED = (1 << 0),
-    FORMAT_INT_FLAG_FORCE_PLUS_SIGN = (1 << 1),
-    FORMAT_INT_FLAG_INSERT_SPACE = (1 << 2),
-    FORMAT_INT_FLAG_PRINT_FORMAT_SPECIFIER = (1 << 3),
-    FORMAT_INT_FLAG_PAD_WITH_ZEROS = (1 << 4),
-    FORMAT_INT_FLAG_LEFT_JUSTIFY = (1 << 5),
-    FORMAT_INT_FLAG_UPPERCASE = (1 << 6)
+    FORMAT_INT_FLAG_SIGNED                  = (1 << 0),
+    FORMAT_INT_FLAG_FORCE_PLUS_SIGN         = (1 << 1),
+    FORMAT_INT_FLAG_INSERT_SPACE            = (1 << 2),
+    FORMAT_INT_FLAG_PRINT_FORMAT_SPECIFIER  = (1 << 3),
+    FORMAT_INT_FLAG_PAD_WITH_ZEROS          = (1 << 4),
+    FORMAT_INT_FLAG_LEFT_JUSTIFY            = (1 << 5),
+    FORMAT_INT_FLAG_UPPERCASE               = (1 << 6)
 
 } format_integer_flag_t;
 

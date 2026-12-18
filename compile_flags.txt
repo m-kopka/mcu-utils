@@ -1,8 +1,0 @@
--std=gnu11
--ffreestanding
--fno-builtin
--Iinclude
--Wall
--Wno-unused-function
--Wno-unused-but-set-variable
--Wno-unused-variable
