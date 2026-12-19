@@ -11,15 +11,25 @@
 #include <stdbool.h>
 #include <stddef.h>
 
-//---- MEMORY SET FUNCTIONS --------------------------------------------------------------------------------------------------------------------------------------
+//---- MEMORY COMPARE FUNCTIONS ----------------------------------------------------------------------------------------------------------------------------------
+
+int memcmp(const void *str1, const void *str2, size_t count);
+
+bool memory_compare_equal(const void *buffer_a, const void *buffer_b, uint32_t size);
+
+int32_t memory_compare_search(const void *buffer_a, const void *buffer_b, uint32_t size);
+
+uint32_t memory_compare_find_difference(const void *buffer_a, const void *buffer_b, uint32_t size);
+
+//---- MEMORY FILL FUNCTIONS -------------------------------------------------------------------------------------------------------------------------------------
 
 void* memset(void *dest, int val, size_t len);
 
-void* memory_set(void *destination, uint8_t value, uint32_t size);
+void* memory_fill(void *destination, uint8_t value, uint32_t size);
 
-uint16_t* memory_set_16(uint16_t *destination, uint16_t value, uint32_t count);
+uint16_t* memory_fill_16(uint16_t *destination, uint16_t value, uint32_t count);
 
-uint32_t* memory_set_32(uint32_t *destination, uint32_t value, uint32_t count);
+uint32_t* memory_fill_32(uint32_t *destination, uint32_t value, uint32_t count);
 
 //----------------------------------------------------------------------------------------------------------------------------------------------------------------
 
