@@ -21,6 +21,10 @@ int32_t memory_compare_search(const void *buffer_a, const void *buffer_b, uint32
 
 uint32_t memory_compare_find_difference(const void *buffer_a, const void *buffer_b, uint32_t size);
 
+//---- MEMORY FIND FUNCTIONS -------------------------------------------------------------------------------------------------------------------------------------
+
+uint32_t memory_find_different(const void *buffer, uint8_t value, uint32_t size);
+
 //---- MEMORY FILL FUNCTIONS -------------------------------------------------------------------------------------------------------------------------------------
 
 void* memset(void *dest, int val, size_t len);
