@@ -23,6 +23,14 @@ uint32_t memory_compare_find_difference(const void *buffer_a, const void *buffer
 
 //---- MEMORY FIND FUNCTIONS -------------------------------------------------------------------------------------------------------------------------------------
 
+void *memchr(const void *str, int c, size_t n);
+
+uint32_t memory_find(const void *buffer, uint8_t value, uint32_t size);
+
+uint32_t memory_find_16(const uint16_t* buffer, uint16_t value, uint32_t count);
+
+uint32_t memory_find_32(const uint32_t* buffer, uint32_t value, uint32_t count);
+
 uint32_t memory_find_different(const void *buffer, uint8_t value, uint32_t size);
 
 //---- MEMORY FILL FUNCTIONS -------------------------------------------------------------------------------------------------------------------------------------

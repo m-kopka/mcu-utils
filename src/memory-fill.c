@@ -34,9 +34,6 @@ uint16_t* memory_fill_16(uint16_t *destination, uint16_t value, uint32_t count) 
 
     if (count == 0) return destination;
 
-    // odd address does not make a valid uint16_t pointer anyways so no need to check bit 0
-    // if someone somehow calls this with an invalid pointer, just let them experience the HardFault
-
     // if destination not aligned to 32bit boundary, one 16bit fill is enough to align it
     if ((uintptr_t)destination & 0b10) {
 
