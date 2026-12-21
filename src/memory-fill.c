@@ -1,4 +1,12 @@
 
+/*  Memory fill functions: memset, memory_fill, memory_fill_16, memory_fill_32
+ *  Martin Kopka 2026
+ *
+ *  API description in utils/memory.h
+*/
+
+//---- HEADERS ---------------------------------------------------------------------------------------------------------------------------------------------------
+
 #include "utils/memory.h"
 #include "memory-internal.h"
 
@@ -10,6 +18,8 @@ static __memory_word_t* __memory_fill_32(__memory_word_t *destination, uint32_t 
 
 //---- FUNCTIONS -------------------------------------------------------------------------------------------------------------------------------------------------
 
+// standard memset: sets len bytes at dest to the low byte of val
+// returns dest; always uses the CPU implementation, an application replacement of memory_fill() does not affect it
 void* memset(void *dest, int val, size_t len) {
 
     __memory_fill(dest, (uint8_t)val, (uint32_t)len);
@@ -18,8 +28,9 @@ void* memset(void *dest, int val, size_t len) {
 
 //- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-// weak to make it application-overridable with a DMA version
-// implementation hidden by a wrapper to avoid memset being overriden by a DMA based version (compiler may call it even before DMA is initialized)
+// sets size bytes at destination to value
+// returns a pointer past the last byte written (destination + size)
+// weak: may be replaced by the application (e.g. with a DMA version), memset() is not affected
 __attribute__((weak))
 void* memory_fill(void *destination, uint8_t value, uint32_t size) {
 
@@ -28,7 +39,9 @@ void* memory_fill(void *destination, uint8_t value, uint32_t size) {
 
 //- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-// weak to make it application-overridable with a DMA version
+// sets count 16-bit elements at destination to value, destination must be 2-byte aligned
+// returns a pointer past the last element written (destination + count)
+// weak: may be replaced by the application (e.g. with a DMA version)
 __attribute__((weak))
 uint16_t* memory_fill_16(uint16_t *destination, uint16_t value, uint32_t count) {
 
@@ -54,8 +67,9 @@ uint16_t* memory_fill_16(uint16_t *destination, uint16_t value, uint32_t count) 
 
 //- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-// weak to make it application-overridable with a DMA version
-// implementation hidden by a wrapper to avoid memset being overriden by a DMA based version (compiler may call it even before DMA is initialized)
+// sets count 32-bit elements at destination to value, destination must be 4-byte aligned
+// returns a pointer past the last element written (destination + count)
+// weak: may be replaced by the application (e.g. with a DMA version)
 __attribute__((weak, optimize("no-tree-loop-distribute-patterns")))
 uint32_t* memory_fill_32(uint32_t *destination, uint32_t value, uint32_t count) {
 

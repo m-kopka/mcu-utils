@@ -1,4 +1,12 @@
 
+/*  Memory search functions: memchr, memory_find, memory_find_16, memory_find_32, memory_find_different
+ *  Martin Kopka 2026
+ *
+ *  API description in utils/memory.h
+*/
+
+//---- HEADERS ---------------------------------------------------------------------------------------------------------------------------------------------------
+
 #include "utils/memory.h"
 #include "memory-internal.h"
 
@@ -12,7 +20,9 @@ static uint32_t __memory_find_different_32(const __memory_word_t *buffer, uint32
 
 //---- FUNCTIONS -------------------------------------------------------------------------------------------------------------------------------------------------
 
-void *memchr(const void *str, int c, size_t n) {
+// standard memchr: searches the first n bytes for the low byte of c
+// returns a pointer to the first matching byte, or a null pointer if not found
+void* memchr(const void *str, int c, size_t n) {
 
     const uint8_t *buf = (const uint8_t*)str;    // cast to avoid warnings about void* arithmetic
 
@@ -27,6 +37,7 @@ void *memchr(const void *str, int c, size_t n) {
 // 32bit do while + neg offset      Os-370us,  O3-370us
 // force low_bits in register       Os-308us,  O3-308us
 
+// returns the index of the first byte equal to value, or size if not found
 uint32_t memory_find(const void *buffer, uint8_t value, uint32_t size) {
 
     const uint8_t *buf = (const uint8_t*)buffer;    // cast to avoid warnings about void* arithmetic
@@ -66,6 +77,7 @@ uint32_t memory_find(const void *buffer, uint8_t value, uint32_t size) {
 
 //- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
+// returns the index of the first 16-bit element equal to value, or count if not found; buffer must be 2-byte aligned
 uint32_t memory_find_16(const uint16_t* buffer, uint16_t value, uint32_t count) {
 
     if (count == 0) return 0;
@@ -98,6 +110,7 @@ uint32_t memory_find_16(const uint16_t* buffer, uint16_t value, uint32_t count) 
 
 //- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
+// returns the index of the first 32-bit element equal to value, or count if not found; buffer must be 4-byte aligned
 __attribute__((optimize("no-tree-loop-distribute-patterns")))
 uint32_t memory_find_32(const uint32_t* buffer, uint32_t value, uint32_t count) {
 
@@ -126,6 +139,8 @@ uint32_t memory_find_32(const uint32_t* buffer, uint32_t value, uint32_t count) 
 // per byte do while + neg offset   Os-862us,  O3-862us
 // 32bit do while + neg offset      Os-216us,  O3-216us
 
+// returns the index of the first byte not equal to value, or size if all bytes are equal to value
+// (e.g. blank check of an erased flash page: memory_find_different(page, 0xff, size) == size)
 uint32_t memory_find_different(const void *buffer, uint8_t value, uint32_t size) {
 
     const uint8_t *buf = (const uint8_t*)buffer;    // cast to avoid warnings about void* arithmetic

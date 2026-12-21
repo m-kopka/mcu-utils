@@ -1,4 +1,12 @@
 
+/*  Memory compare functions: memcmp, memory_compare_equal, memory_compare_search, memory_compare_find_difference
+ *  Martin Kopka 2026
+ *
+ *  API description in utils/memory.h
+*/
+
+//---- HEADERS ---------------------------------------------------------------------------------------------------------------------------------------------------
+
 #include "utils/memory.h"
 #include "memory-internal.h"
 
@@ -10,6 +18,8 @@ static uint32_t __memory_compare_find_difference_32(const __memory_word_t *buffe
 
 //---- FUNCTIONS -------------------------------------------------------------------------------------------------------------------------------------------------
 
+// standard memcmp: compares count bytes, the bytes are compared as unsigned values
+// returns < 0 if the first differing byte is lower in str1, > 0 if it is higher, 0 if the blocks are equal
 int memcmp(const void *str1, const void *str2, size_t count) {
 
     return ((int)memory_compare_search(str1, str2, (uint32_t)count));
@@ -17,6 +27,7 @@ int memcmp(const void *str1, const void *str2, size_t count) {
 
 //- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
+// returns true if the first size bytes of both blocks are equal
 bool memory_compare_equal(const void *buffer_a, const void *buffer_b, uint32_t size) {
 
     return (memory_compare_find_difference(buffer_a, buffer_b, size) == size);
@@ -24,6 +35,8 @@ bool memory_compare_equal(const void *buffer_a, const void *buffer_b, uint32_t s
 
 //- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
+// compares size bytes, the bytes are compared as unsigned values (useful for sorting and binary search)
+// returns -1 if the first differing byte is lower in buffer_a, 1 if it is higher, 0 if the blocks are equal
 int32_t memory_compare_search(const void *buffer_a, const void *buffer_b, uint32_t size) {
 
     uint32_t index = memory_compare_find_difference(buffer_a, buffer_b, size);
@@ -43,6 +56,7 @@ int32_t memory_compare_search(const void *buffer_a, const void *buffer_b, uint32
 // do while 32bit, offset iterator  Os-308us, O3-308us
 // inverted offset                  Os-308us, O3-277us (4.8x/4.4x compared to baseline)
 
+// returns the index of the first byte that differs between the two blocks, or size if the blocks are equal
 uint32_t memory_compare_find_difference(const void *buffer_a, const void *buffer_b, uint32_t size) {
 
     const uint8_t *buf_a = (const uint8_t*)buffer_a;    // cast to avoid warnings about void* arithmetic
