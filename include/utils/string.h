@@ -3,7 +3,8 @@
 
 //----------------------------------------------------------------------------------------------------------------------------------------------------------------
 
-/*  String handling and string/number conversion functions for embedded applications
+/*
+ *  String handling and string/number conversion functions for embedded applications
  *  Martin Kopka 2026
  *
  *  All functions expect valid pointers to null-terminated strings, null pointers are not checked

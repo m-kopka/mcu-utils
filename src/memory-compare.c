@@ -1,5 +1,6 @@
 
-/*  Memory compare functions: memcmp, memory_compare_equal, memory_compare_search, memory_compare_find_difference
+/*
+ *  Memory compare functions: memcmp, memory_compare_equal, memory_compare_search, memory_compare_find_difference
  *  Martin Kopka 2026
  *
  *  API description in utils/memory.h

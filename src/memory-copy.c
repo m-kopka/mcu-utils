@@ -1,5 +1,6 @@
 
-/*  Memory copy functions: memcpy, memmove, memory_copy, memory_copy_16, memory_copy_32
+/*
+ *  Memory copy functions: memcpy, memmove, memory_copy, memory_copy_16, memory_copy_32
  *  Martin Kopka 2026
  *
  *  API description in utils/memory.h

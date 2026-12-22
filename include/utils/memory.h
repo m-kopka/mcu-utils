@@ -3,7 +3,8 @@
 
 //----------------------------------------------------------------------------------------------------------------------------------------------------------------
 
-/*  Memory fill, copy, compare and search functions for embedded applications
+/*
+ *  Memory fill, copy, compare and search functions for embedded applications
  *  Martin Kopka 2026
  *
  *  All functions accept any alignment and size unless stated otherwise. Aligned blocks are processed

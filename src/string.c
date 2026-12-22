@@ -1,5 +1,6 @@
 
-/*  String handling and string/number conversion functions for embedded applications
+/*
+ *  String handling and string/number conversion functions for embedded applications
  *  Martin Kopka 2026
  *
  *  API description in utils/string.h

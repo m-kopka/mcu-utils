@@ -1,5 +1,6 @@
 
-/*  Memory fill functions: memset, memory_fill, memory_fill_16, memory_fill_32
+/*
+ *  Memory fill functions: memset, memory_fill, memory_fill_16, memory_fill_32
  *  Martin Kopka 2026
  *
  *  API description in utils/memory.h

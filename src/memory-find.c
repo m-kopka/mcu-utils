@@ -1,5 +1,6 @@
 
-/*  Memory search functions: memchr, memory_find, memory_find_16, memory_find_32, memory_find_different
+/*
+ *  Memory search functions: memchr, memory_find, memory_find_16, memory_find_32, memory_find_different
  *  Martin Kopka 2026
  *
  *  API description in utils/memory.h

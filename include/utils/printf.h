@@ -3,7 +3,8 @@
 
 //----------------------------------------------------------------------------------------------------------------------------------------------------------------
 
-/*  printf implementation for embedded applications
+/*
+ *  printf implementation for embedded applications
  *  Martin Kopka 2026
  *
  *  Uses the string_format API provided in string_format.h

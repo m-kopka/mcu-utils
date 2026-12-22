@@ -1,5 +1,6 @@
 
-/*  String formatting API for embedded applications
+/*
+ *  String formatting API for embedded applications
  *  Martin Kopka 2026
  *
  *  API description in utils/string_format.h

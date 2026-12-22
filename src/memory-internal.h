@@ -3,7 +3,8 @@
 
 //----------------------------------------------------------------------------------------------------------------------------------------------------------------
 
-/*  Internal definitions shared by the memory module source files, not part of the API
+/*
+ *  Internal definitions shared by the memory module source files, not part of the API
  *  Martin Kopka 2026
 */
 

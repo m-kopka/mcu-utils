@@ -3,7 +3,8 @@
 
 //----------------------------------------------------------------------------------------------------------------------------------------------------------------
 
-/*  String formatting API for embedded applications
+/*
+ *  String formatting API for embedded applications
  *  Martin Kopka 2026
  *
  *  Format specifier syntax:  %[flags][*][decimals][length]specifier
