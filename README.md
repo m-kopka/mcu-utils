@@ -108,6 +108,32 @@ void puts(const char *str) {
 
 The function names `uart_transmit_byte()` and `uart_transmit_string()` are illustrative and must be provided by the application.
 
+### Custom `%m` format specifier
+
+The formatting implementation provides a custom `%m` specifier for displaying integer values divided by 1000. This is useful for formatting scaled physical quantities, such as millivolts as volts, without using floating-point arithmetic.
+
+The number immediately following `%` specifies the number of decimal places, from 1 to 3. If omitted, the value is printed as an integer. Values are rounded to the nearest result, with ties rounded away from zero.
+
+```c
+printf("Voltage: %m V\n",  12345);
+printf("Voltage: %1m V\n", 12345);
+printf("Voltage: %2m V\n", 12345);
+printf("Voltage: %3m V\n", 12345);
+```
+
+Output:
+
+```text
+Voltage: 12 V
+Voltage: 12.3 V
+Voltage: 12.35 V
+Voltage: 12.345 V
+```
+
+Unlike standard `printf` formatting, the digits following `%` specify decimal places rather than field width. The standard `-` flag is not supported; use a negative dynamic width with `*` for left alignment. For example, `%*2m` with arguments `12345, 8` produces "`   12.35`".
+
+The `%m` specifier is specific to MCU Utils and is not portable to standard library implementations of `printf`.
+
 ## Portability and dependencies
 
 MCU Utils is designed to be independent of the underlying microcontroller and development environment.
