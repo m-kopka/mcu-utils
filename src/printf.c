@@ -1,4 +1,10 @@
 
+/*  printf implementation for embedded applications
+ *  Martin Kopka 2026
+ *
+ *  API description in utils/printf.h
+*/
+
 //---- HEADERS ---------------------------------------------------------------------------------------------------------------------------------------------------
 
 #include "utils/printf.h"

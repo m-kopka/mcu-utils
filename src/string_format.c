@@ -1,4 +1,10 @@
 
+/*  String formatting API for embedded applications
+ *  Martin Kopka 2026
+ *
+ *  API description in utils/string_format.h
+*/
+
 //---- HEADERS ---------------------------------------------------------------------------------------------------------------------------------------------------
 
 #include "utils/string_format.h"

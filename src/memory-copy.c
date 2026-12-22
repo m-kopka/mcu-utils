@@ -313,7 +313,7 @@ static __memory_halfword_t* __memory_copy_16(__memory_halfword_t *destination, c
 
 // 16K memory copy test on Cortex-M0+ at 133 MHz
 // vectorized 4 words           Os-162us,  O3-170us
-// vectorized 8 words (current) Os-142us,  O3-204us
+// vectorized 8 words           Os-142us,  O3-204us
 // asm ldmia stmia              Os-100us,  Os-100us
 // asm ldmia stmia 2x           Os-89us,   Os-89us
 
@@ -329,6 +329,8 @@ static uint32_t* __memory_copy_32(__memory_word_t *destination, const __memory_w
     if (count >= 8) {
 
         do {
+            // the ldmia/stmia (load/store multiple increment after) combo does 4 words (16 bytes) in 10 cycles while advancing the pointers at the same time
+            // needs inline assembly because GCC otherwise refuses to use it in this case
             __asm__ volatile (
             "ldmia %[src]!, {r3, r4, r5, r6} \n\t"
             "stmia %[dst]!, {r3, r4, r5, r6} \n\t"
